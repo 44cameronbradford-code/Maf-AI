@@ -28,6 +28,7 @@ def record_game(engine, storyteller):
     game = {
         "winner": engine.winner.lower(),
         "round": engine.round,
+        "model": storyteller.model, 
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "total_tokens": input_tokens + output_tokens,
