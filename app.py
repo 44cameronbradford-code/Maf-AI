@@ -1,6 +1,6 @@
 """Interactive Streamlit entry point. Run: streamlit run app.py"""
 import os
-
+from model_selection import get_installed_models
 import streamlit as st
 
 from game_engine import gameEngine
@@ -11,7 +11,8 @@ from UI import show_game
 st.set_page_config(page_title="AI Mafia Simulation", page_icon="🕵️", layout="wide")
 
 st.caption("Local LLM Mafia • Spectator dashboard (includes private roles and actions)")
-model = st.text_input("Ollama model", value=os.environ.get("MAFIA_MODEL", "qwen3.6:35b-a3b-q4_K_M"))
+models = get_installed_models()
+model = st.selectbpx("Select a model", models)
 st.caption("Start Ollama and pull the selected model before beginning. A game runs until a winner is decided; do not reload while it is running.")
 
 if st.button("Start new game", type="primary"):
